@@ -135,7 +135,11 @@ module Decidim
           "proposal_ids" => attributes.proposal_ids || related_ids_for(project, :proposals),
           "idea_ids" => attributes.idea_ids || related_ids_for(project, :ideas),
           "plan_ids" => attributes.plan_ids || related_ids_for(project, :plans),
+<<<<<<< Updated upstream
           "attachments" => attachment_ids_for(attributes, project)
+=======
+          "photos" => project ? project.photos.map(&:id) : []
+>>>>>>> Stashed changes
         }.tap do |attrs|
           attrs.merge!(attributes.main_image_attributes) if attributes.main_image_attributes
         end
