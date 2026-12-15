@@ -40,10 +40,10 @@ module Decidim
         form = project_form_from(attributes)
 
         ::Decidim::Budgets::Admin::CreateProject.call(form) do
-          on(:ok) do |project|
-            # The command does not broadcast the project so we need to fetch it
-            # from a private method within the command itself.
-            return project
+          on(:ok) do
+            # The command does not broadcast the created project,
+            # so we retrieve it directly from its instance variable.
+            return @project
           end
 
           GraphQL::ExecutionError.new(
