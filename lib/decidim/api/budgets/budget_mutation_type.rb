@@ -63,7 +63,7 @@ module Decidim
 
         enforce_permission_to(:update, :project, project:)
 
-        form = project_form_from(attributes)
+        form = project_form_from(attributes, project)
         ::Decidim::Budgets::Admin::UpdateProject.call(form, project) do
           on(:ok) do |updated_project|
             return updated_project
@@ -134,7 +134,8 @@ module Decidim
           "taxonomies" => attributes.taxonomy_ids || [],
           "proposal_ids" => attributes.proposal_ids || related_ids_for(project, :proposals),
           "idea_ids" => attributes.idea_ids || related_ids_for(project, :ideas),
-          "plan_ids" => attributes.plan_ids || related_ids_for(project, :plans)
+          "plan_ids" => attributes.plan_ids || related_ids_for(project, :plans),
+          "photos" => project ? project.photos.map(&:id) : []
         }.tap do |attrs|
           attrs.merge!(attributes.main_image_attributes) if attributes.main_image_attributes
         end
