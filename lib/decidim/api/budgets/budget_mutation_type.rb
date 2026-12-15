@@ -124,7 +124,6 @@ module Decidim
           "address" => attributes&.location&.address,
           "latitude" => attributes&.location&.latitude,
           "longitude" => attributes&.location&.longitude,
-          "taxonomies" => attributes.taxonomy_ids || [],
           "proposal_ids" => attributes.proposal_ids || related_ids_for(project, :proposals),
           "idea_ids" => attributes.idea_ids || related_ids_for(project, :ideas),
           "plan_ids" => attributes.plan_ids || related_ids_for(project, :plans),
