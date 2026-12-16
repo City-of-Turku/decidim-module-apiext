@@ -19,6 +19,7 @@ module Decidim
     autoload :ComponentInterfaceExtensions, "decidim/apiext/component_interface_extensions"
     autoload :ProposalMutationTypeExtensions, "decidim/apiext/proposal_mutation_type_extensions"
     autoload :ParticipantDetailsType, "decidim/api/participant_details_type"
+    autoload :LocalizableInterfaceOverride, "decidim/apiext/localizable_interface_override"
 
     include ActiveSupport::Configurable
 

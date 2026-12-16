@@ -17,6 +17,10 @@ module Decidim
           # presenters
           ::Decidim::Log::UserPresenter.include(UserPresenterExtensions)
 
+          ::Decidim::Core::LocalizableInterface.include(
+            ::Decidim::Apiext::LocalizableInterfaceOverride
+          )
+
           ::Decidim::Core::AuthorInterface.include(AuthorInterfaceExtensions)
           ::Decidim::Comments::CommentableInterface.include(CommentableInterfaceExtensions)
           ::Decidim::Budgets::ProjectType.singleton_class.prepend(ProjectTypeAuthorizationExtensions)
