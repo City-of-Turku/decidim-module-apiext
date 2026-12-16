@@ -24,7 +24,7 @@ module Decidim
         Decidim::Proposals::Admin::UpdateProposalTaxonomies.call(
           taxonomies,
           [object.id],
-          current_organization
+          object.component
         ) do
           on(:invalid_taxonomies) do
             raise GraphQL::ExecutionError, I18n.t(
