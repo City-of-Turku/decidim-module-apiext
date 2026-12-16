@@ -18,6 +18,7 @@ module Decidim
     autoload :ComponentInterfaceExtensions, "decidim/apiext/component_interface_extensions"
     autoload :ProposalMutationTypeExtensions, "decidim/apiext/proposal_mutation_type_extensions"
     autoload :LocalizableInterfaceOverride, "decidim/apiext/localizable_interface_override"
+    autoload :RecursionAnalyzerExtensions, "decidim/apiext/recursion_analyzer_extensions"
     # Public Setting that makes the API authentication necessary in order to
     # access it.
     mattr_accessor :force_api_authentication, default: true

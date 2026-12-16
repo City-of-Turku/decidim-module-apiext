@@ -21,6 +21,7 @@ module Decidim
             ::Decidim::Apiext::LocalizableInterfaceOverride
           )
 
+          ::Decidim::Api::RecursionAnalyzer.include(RecursionAnalyzerExtensions)
           ::Decidim::Core::AuthorInterface.include(AuthorInterfaceExtensions)
           ::Decidim::Comments::CommentableInterface.include(CommentableInterfaceExtensions)
           ::Decidim::Budgets::ProjectType.singleton_class.prepend(ProjectTypeAuthorizationExtensions)
