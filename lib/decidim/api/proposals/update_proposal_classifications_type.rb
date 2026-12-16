@@ -21,6 +21,10 @@ module Decidim
       end
 
       def resolve(taxonomies:)
+        if taxonomies.empty?
+          object.update!(taxonomies: [])
+          return object.reload
+        end
         Decidim::Proposals::Admin::UpdateProposalTaxonomies.call(
           taxonomies,
           [object.id],

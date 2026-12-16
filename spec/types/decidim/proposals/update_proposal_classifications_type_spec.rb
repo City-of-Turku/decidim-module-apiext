@@ -104,14 +104,24 @@ module Decidim
         context "when the taxonomy list is empty" do
           let(:taxonomy_ids) { [] }
 
-          it "raises a GraphQL execution error" do
-            expect { response }.to raise_error(
-              GraphQL::ExecutionError,
-              I18n.t(
-                "proposals.update_taxonomies.select_a_taxonomy",
-                scope: "decidim.proposals.admin"
-              )
-            )
+          context "when the proposal has existing taxonomies" do
+            before do
+              model.update!(taxonomies: [taxonomy, another_taxonomy])
+            end
+
+            it "removes all taxonomies from the proposal" do
+              expect(response["updateClassifications"]["id"]).to eq(model.id.to_s)
+              expect(response["updateClassifications"]["taxonomies"]).to be_empty
+              expect(model.reload.taxonomy_ids).to be_empty
+            end
+          end
+
+          context "when the proposal has no taxonomies" do
+            it "returns the proposal without an error" do
+              expect(response["updateClassifications"]["id"]).to eq(model.id.to_s)
+              expect(response["updateClassifications"]["taxonomies"]).to be_empty
+              expect(model.reload.taxonomy_ids).to be_empty
+            end
           end
         end
       end
