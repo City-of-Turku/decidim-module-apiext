@@ -40,10 +40,8 @@ module Decidim
         form = project_form_from(attributes)
 
         ::Decidim::Budgets::Admin::CreateProject.call(form) do
-          on(:ok) do
-            # The command does not broadcast the created project,
-            # so we retrieve it directly from its instance variable.
-            return @project
+          on(:ok) do |project|
+            return project
           end
           on(:invalid) do
             return GraphQL::ExecutionError.new(
