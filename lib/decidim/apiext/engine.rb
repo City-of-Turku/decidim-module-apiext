@@ -14,6 +14,11 @@ module Decidim
           # commands
           ::Decidim::Budgets::Admin::UpdateProject.include(UpdateProjectExtensions)
 
+          # core functions
+          ::Decidim::Proposals::ProposalListHelper.include(
+            ::Decidim::Apiext::ProposalListHelperExtensions
+          )
+
           # presenters
           ::Decidim::Log::UserPresenter.include(UserPresenterExtensions)
 
